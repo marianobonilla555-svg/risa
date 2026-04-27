@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>App súper graciosa</title>
+
+    <style>
+        body {
+            font-family: Comic Sans MS, cursive;
+            text-align: center;
+            background: black;
+            color: white;
+            margin-top: 50px;
+        }
+
+        h2 {
+            font-size: 2em;
+        }
+
+        select, button {
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: none;
+            margin: 10px;
+        }
+
+        button {
+            background-color: lime;
+            color: black;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: yellow;
+        }
+
+        #resultado {
+            margin-top: 30px;
+            font-size: 26px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>🤪 Pregunta algo (pero no te ofendas) 🤪</h2>
+
+    <select id="pregunta">
+        <option value="amor">💖 Amor</option>
+        <option value="dinero">💰 Dinero</option>
+        <option value="escuela">📚 Escuela</option>
+        <option value="futuro">🔮 Futuro</option>
+    </select>
+
+    <br>
+
+    <button onclick="responder()">Preguntar 😂</button>
+
+    <p id="resultado"></p>
+
+    <script>
+        function responder() {
+            let tipo = document.getElementById("pregunta").value;
+
+            let respuestas = {
+                amor: [
+                    "💀 Te ama... pero como amigo JAJA",
+                    "😂 Te vio y se escondió",
+                    "😍 Sí... en otra dimensión",
+                    "🐸 Mejor cómprate un perro"
+                ],
+                dinero: [
+                    "💸 Estás más pobre que WiFi sin señal",
+                    "😂 Revisa el sofá, tal vez hay 1 lempira",
+                    "💰 Rico? Sí... en sueños",
+                    "🐀 Una rata tiene más ahorro que tú"
+                ],
+                escuela: [
+                    "📚 Vas a pasar... de largo 😂",
+                    "😴 Mejor duerme, ya perdiste",
+                    "🧠 Tu cerebro está en modo avión",
+                    "😂 El profe ya te dio por perdido"
+                ],
+                futuro: [
+                    "🔮 Serás famoso... por un meme",
+                    "😂 Te vas a tropezar mañana",
+                    "🌮 Tu destino es comer mucho",
+                    "🐸 Algo raro viene... muy raro"
+                ]
+            };
+
+            let lista = respuestas[tipo];
+            let random = Math.floor(Math.random() * lista.length);
+
+            let resultado = document.getElementById("resultado");
+            resultado.innerText = lista[random];
+
+            // Cambiar color loco
+            let colores = ["red", "yellow", "lime", "cyan", "orange"];
+            let colorRandom = Math.floor(Math.random() * colores.length);
+            resultado.style.color = colores[colorRandom];
+        }
+    </script>
+
+</body>
+</html>
